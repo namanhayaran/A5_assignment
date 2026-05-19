@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>LOMBOK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="shortcut icon"
+      href="https://images.unsplash.com/photo-1477554193778-9562c28588c0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      type="image/x-icon"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: #f4f3ee;
+        overflow-x: hidden;
+        color: #111;
+      }
+
+      img {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1400px;
+        margin: auto;
+      }
+
+      header {
+        min-height: 100vh;
+        padding: 2rem 0;
+
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+          url("https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+        background-attachment: fixed;
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      .logo {
+        font-size: 2rem;
+        letter-spacing: 10px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+      }
+
+      .nav-links a {
+        color: #fff;
+        font-size: 0.9rem;
+        letter-spacing: 3px;
+        font-weight: 500;
+      }
+
+      .nav-links a:last-child {
+        position: relative;
+
+        width: 180px;
+        height: 55px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        overflow: hidden;
+
+        border: none;
+      }
+
+      .nav-links a:last-child svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        fill: none;
+      }
+
+      .nav-links a:last-child .bg-line {
+        stroke: rgba(255, 255, 255, 0.4);
+        stroke-width: 1;
+      }
+
+      .nav-links a:last-child .hl-line {
+        stroke: #fff;
+        stroke-width: 2;
+
+        stroke-dasharray: 150 480;
+        stroke-dashoffset: 150;
+
+        transition: 1s ease-in-out;
+      }
+
+      .nav-links a:last-child span {
+        position: relative;
+        z-index: 2;
+
+        transition: 0.4s;
+      }
+
+      .nav-links a:last-child:hover .hl-line {
+        stroke-dashoffset: -480;
+      }
+
+      .nav-links a:last-child:hover span {
+        letter-spacing: 5px;
+      }
+
+      .menu-btn {
+        display: none;
+        font-size: 2rem;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .hero {
+        height: calc(100vh - 120px);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(4rem, 12vw, 10rem);
+        color: #fff;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 6px;
+      }
+
+      .hero p {
+        margin-top: 2rem;
+        color: #fff;
+        letter-spacing: 5px;
+        font-size: 1rem;
+      }
+
+      .line {
+        width: 100px;
+        height: 4px;
+        background: #fff;
+        margin-top: 1.5rem;
+      }
+
+      .articles {
+        padding: 6rem 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 4rem;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        font-family: "Montserrat", sans-serif;
+        letter-spacing: 4px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .card {
+        background: #fff;
+        overflow: hidden;
+        transition: 0.4s;
+        box-shadow: 0px 10px 40px #333;
+        border-radius: 10px;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .card img {
+        height: 350px;
+      }
+
+      .card-content {
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .small-line {
+        width: 60px;
+        height: 2px;
+        background: #111;
+        margin: 1rem auto;
+      }
+
+      .card-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .card-content p {
+        color: #555;
+        line-height: 1.8;
+      }
+
+      .about {
+        padding: 6rem 0;
+      }
+
+      .about-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        align-items: center;
+        gap: 4rem;
+      }
+
+      .about-image img {
+        height: 600px;
+      }
+
+      .about-content h2 {
+        font-size: 3rem;
+        margin-bottom: 2rem;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .about-content p {
+        line-height: 2;
+        color: #555;
+        margin-bottom: 1.5rem;
+      }
+
+      .subscribe {
+        padding: 8rem 1rem;
+        text-align: center;
+      }
+
+      .subscribe h2 {
+        font-size: clamp(3rem, 6vw, 5rem);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 500;
+      }
+
+      .subscribe p {
+        margin-top: 1rem;
+        color: #666;
+        font-size: 1.1rem;
+      }
+
+      .subscribe form {
+        margin-top: 3rem;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+
+        flex-wrap: wrap;
+      }
+
+      .subscribe input {
+        width: 420px;
+        padding: 1.3rem 1.2rem;
+
+        border: 1px solid #ccc;
+        background: transparent;
+
+        outline: none;
+        font-size: 1rem;
+      }
+
+      .subscribe button {
+        padding: 1.3rem 3rem;
+
+        border: 1px solid #111;
+        background: transparent;
+
+        cursor: pointer;
+
+        letter-spacing: 4px;
+        font-size: 0.9rem;
+
+        transition: 0.4s;
+      }
+
+      .subscribe button:hover {
+        background: #111;
+        color: #fff;
+      }
+
+      footer {
+        padding: 4rem 0;
+      }
+
+      .footer-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .socials,
+      .footer-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .socials a,
+      .footer-nav a {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #111;
+      }
+
+      .socials i {
+        font-size: 1.4rem;
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          justify-content: center;
+        }
+
+        .logo {
+          font-size: 1.5rem;
+          letter-spacing: 6px;
+          text-align: center;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .menu-btn {
+          display: block;
+
+          position: absolute;
+          right: 0;
+          top: 50%;
+
+          transform: translateY(-50%);
+        }
+
+        .hero {
+          padding: 0 1rem;
+        }
+
+        .hero h1 {
+          font-size: clamp(3rem, 16vw, 5rem);
+          letter-spacing: 4px;
+        }
+
+        .hero p {
+          font-size: 0.8rem;
+          letter-spacing: 3px;
+          margin-top: 1.5rem;
+        }
+
+        .line {
+          width: 70px;
+          height: 3px;
+        }
+
+        .section-title h2,
+        .about-content h2,
+        .subscribe h2 {
+          font-size: 2rem;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .about-wrapper {
+          grid-template-columns: 1fr;
+        }
+
+        .about-image img {
+          height: 400px;
+        }
+
+        .subscribe {
+          padding: 5rem 1rem;
+        }
+
+        .subscribe form {
+          flex-direction: column;
+        }
+
+        .subscribe input,
+        .subscribe button {
+          width: 100%;
+          max-width: 340px;
+        }
+
+        .footer-wrapper {
+          flex-direction: column;
+          gap: 2rem;
+          text-align: center;
+        }
+
+        .socials,
+        .footer-nav {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">LOMBOK</div>
+
+          <div class="nav-links">
+            <a href="#">ABOUT</a>
+
+            <a href="#">ARTICLES</a>
+
+            <a href="#">
+              <svg viewBox="0 0 180 55">
+                <polyline
+                  points="179,1 179,54 1,54 1,1 179,1"
+                  class="bg-line"
+                />
+
+                <polyline
+                  points="179,1 179,54 1,54 1,1 179,1"
+                  class="hl-line"
+                />
+              </svg>
+
+              <span>SUBSCRIBE</span>
+            </a>
+          </div>
+
+          <div class="menu-btn">☰</div>
+        </nav>
+
+        <div class="hero">
+          <h1>LOMBOK</h1>
+
+          <p>HOLISTIC HEALTH & MORE</p>
+
+          <div class="line"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="articles">
+      <div class="container">
+        <div class="section-title">
+          <h2>LATEST ARTICLES</h2>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1511936606692-5e0d73f6b638?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt=""
+            />
+
+            <div class="card-content">
+              <div class="small-line"></div>
+
+              <h3>How to use mindfulness in your everyday life</h3>
+
+              <p>
+                Learn mindfulness techniques that improve focus and help create
+                a healthier lifestyle.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1624817670169-57a1245cf3f1?q=80&w=1965&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt=""
+            />
+
+            <div class="card-content">
+              <div class="small-line"></div>
+
+              <h3>What are the best walking meditations</h3>
+
+              <p>
+                Explore calming walking meditation methods to reconnect with
+                nature.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1536431311719-398b6704d4cc?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              alt=""
+            />
+
+            <div class="card-content">
+              <div class="small-line"></div>
+
+              <h3>How to go deep into the mind of hope</h3>
+
+              <p>
+                Discover habits and routines that build optimism and peaceful
+                living.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="container">
+        <div class="about-wrapper">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop"
+              alt=""
+            />
+          </div>
+
+          <div class="about-content">
+            <h2 style="text-align: center">ABOUT</h2>
+
+            <p>
+              Holistic health is an approach to healthcare that considers the
+              whole person—body, mind, spirit, and emotions—in the pursuit of
+              optimal health and wellness. It emphasizes the interconnectedness
+              of these aspects and seeks to address imbalances or disharmonies
+              that may arise within them.Holistic health practitioners may
+              include naturopathic doctors, integrative medicine physicians,
+              holistic nurses, chiropractors, acupuncturists, nutritionists, and
+              various types of therapists (such as massage therapists,
+              psychotherapists, and energy healers).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="subscribe">
+      <div class="container">
+        <h2>SUBSCRIBE</h2>
+
+        <p>Sign-up to our newsletter</p>
+
+        <form>
+          <input type="email" placeholder="Your email" />
+
+          <button type="submit">SUBMIT</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-wrapper">
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+          </div>
+
+          <div class="footer-nav">
+            <a href="#">ABOUT</a>
+            <a href="#">ARTICLES</a>
+            <a href="#">SUBSCRIBE</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
